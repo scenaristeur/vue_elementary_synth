@@ -1,8 +1,6 @@
 <template>
-    <button @click="play_test">Play</button>
-    <button @click="stop_test">Stop</button>
-    <button @click="stop_all_test">Stop All</button>
-    <p class="greeting">{{ greeting }}</p>
+    <button v-if="controller != null" @click="change_instrument">{{ instrument }}</button>
+
 
 </template>
 
@@ -28,6 +26,10 @@ export default {
         }
     },
     methods: {
+        change_instrument() {
+            let instrument = this.instrument == 'piano' ? 'guitar' : 'piano'
+            this.$store.commit('midi/setInstrument', instrument)
+        }
         // play_test() {
         //     console.log("play")
         //     engine.render(synth.playNote(60));
@@ -40,6 +42,15 @@ export default {
         //     engine.render(synth.stopAllNotes());
         // },
 
+
+    },
+    computed: {
+        instrument() {
+            return this.$store.state.midi.instrument
+        },
+        controller() {
+            return this.$store.state.midi.controller
+        },
 
     }
 }

@@ -16,6 +16,7 @@ const synth = new Synth();
 const state = () => ({
     controllers: [],
     controller: null,
+    instrument: 'piano'
 
 
 })
@@ -29,6 +30,9 @@ const mutations = {
     setControllers(state, controllers) {
         state.controllers = controllers
         console.log(state.controllers)
+    },
+    setInstrument(state, i) {
+        state.instrument = i
     }
 }
 
@@ -45,7 +49,7 @@ const actions = {
         // Play note and update indicators
         noteEmitter.on("play", ({ midiNote }) => {
             console.log("play", midiNote)
-            engine.render(synth.playNote(midiNote));
+            engine.render(synth.playNote({ midiNote: midiNote, instrument: context.state.instrument }));
             // ui.setMIDINote(midiNote);
             // ui.setFrequency(computeFrequency(midiNote));
         });

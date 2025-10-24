@@ -20,14 +20,16 @@ export class Synth {
      * @param {number} midiNote The note to play.
      * @returns {ElemNode}
      */
-    playNote(midiNote, instrument = 'piano') {
+    playNote({ midiNote, instrument = 'piano' }) {
         const key = `v${midiNote}`;
         const freq = computeFrequency(midiNote);
 
         // Add note to voices after removing previous instances.
         this.voices = this.voices
             .filter((voice) => voice.key !== key)
-            .concat(instrument === 'piano' ? new PianoVoice(key, 1, freq, this.attack, this.decay, this.sustain, this.release) : new GuitarVoice(key, 1, freq, this.attack, this.decay, this.sustain, this.release))
+            .concat(instrument === 'piano' ?
+                new PianoVoice(key, 1, freq, this.attack, this.decay, this.sustain, this.release)
+                : new GuitarVoice(key, 1, freq, this.attack * 2, this.decay * 2, this.sustain * 2, this.release * 2))
             .slice(-8);
         console.log(this.voices)
 

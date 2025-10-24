@@ -51,9 +51,9 @@ export class GuitarVoice {
         // Piano waveform approximation
         const waveform = el.add(
             el.cycle(freqNode),
-            el.mul(0.5, el.cycle(el.mul(freqNode, 2))),
-            el.mul(0.25, el.cycle(el.mul(freqNode, 6))),
-            el.mul(0.125, el.cycle(el.mul(freqNode, 4)))
+            el.mul(1, el.cycle(el.mul(freqNode, 2))),
+            el.mul(0.5, el.cycle(el.mul(freqNode, 6))),
+            el.mul(0.25, el.cycle(el.mul(freqNode, 4)))
         );
 
         // Modulate frequency based on position
