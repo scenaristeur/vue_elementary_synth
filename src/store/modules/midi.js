@@ -51,6 +51,9 @@ const mutations = {
         state.controllers = controllers
         console.log(state.controllers)
     },
+    setSynth(state, s) {
+        state.synth = s
+    },
     setInstrument(state, i) {
         state.instrument = i
     },

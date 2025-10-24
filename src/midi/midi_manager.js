@@ -18,7 +18,6 @@ export class Midi {
   async initialize(vuexContext) {
     try {
       await WebMidi.enable();
-      console.log(this.#getInputNames())
       vuexContext.commit('setControllers', this.#getInputNames())
       // displayControllers(this.#getInputNames(), this.selectedInput?.name);
 
@@ -85,6 +84,6 @@ export class Midi {
    * @returns {string[]} The input names.
    */
   #getInputNames() {
-    return WebMidi.inputs.map((input) => input.name);
+    return WebMidi.inputs.map((input) => input.name).filter((name) => !name.includes("output"))
   }
 }

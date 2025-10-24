@@ -1,23 +1,18 @@
 <template>
 
     <div>
-        pressed : {{ pressed }}<br>
+
+        <fieldset v-if="controllers.length > 0">
+            <legend>Computer keyboard : {{ pressed }}<br></legend>
+            You can use your computer keyboard : </br>
+
+            <ul>
+                <li v-for="(n, k) of azerty" :key="k"> {{ k }} : {{ n }}</li>
+            </ul>
+        </fieldset>
+
         </br>
-        azerty: {
-        "q": { name: "C", note: 60 },
-        "z": { name: "C#", note: 61 },
-        "s": { name: "D", note: 62 },
-        "e": { name: "D#", note: 63 },
-        "d": { name: "E", note: 64 },
-        "f": { name: "F", note: 65 },
-        "t": { name: "F#", note: 66 },
-        "g": { name: "G", note: 67 },
-        "y": { name: "G#", note: 68 },
-        "h": { name: "A", note: 69 },
-        "u": { name: "A#", note: 70 },
-        "j": { name: "B", note: 71 },
-        "k": { name: "C", note: 72 },
-        }
+
     </div>
 </template>
 
@@ -97,7 +92,7 @@ export default {
     },
     data() {
         return {
-            greeting: 'Hello World!',
+
             pressed: new Set()
         }
     },
@@ -114,12 +109,12 @@ export default {
         // }
     },
     computed: {
-        // controllers() {
-        //     return this.$store.state.midi.controllers
-        // },
-        // controller() {
-        //     return this.$store.state.midi.controller
-        // },
+        azerty() {
+            return this.$store.state.midi.azerty
+        },
+        controllers() {
+            return this.$store.state.midi.controllers
+        },
     }
 }
 </script>
