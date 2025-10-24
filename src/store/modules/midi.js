@@ -7,16 +7,19 @@ import Emittery from "emittery";
 import { Engine } from "@/audio/engine";
 import { Midi } from "@/midi/midi_manager";
 import { Synth, computeFrequency } from "@/audio/synth";
+import { Smplr } from "@/audio/smplr";
 
 const noteEmitter = new Emittery();
 const engine = new Engine();
 const midi = new Midi(noteEmitter);
 const synth = new Synth();
+// console.log("noteEmitter", noteEmitter)
+const smplr = new Smplr()
 
 const state = () => ({
     controllers: [],
     controller: null,
-    instrument: 'piano',
+    instrument: 'guitar', // "piano"
     azerty: {
         "q": { name: "C", note: 60 },
         "z": { name: "C#", note: 61 },
@@ -34,7 +37,8 @@ const state = () => ({
     },
     recording: false,
     playing: false,
-    record: null
+    record: null,
+    synth: 'smplr' // elemaudio
 })
 
 const mutations = {
@@ -67,6 +71,7 @@ const mutations = {
     addToRecord(state, event) {
         state.record == null ? state.record = [] : ''
         state.record.push(event)
+        console.log(event)
     }
 }
 
@@ -86,7 +91,12 @@ const actions = {
             if (context.state.recording) {
                 context.commit('addToRecord', { timestamp: Date.now(), relative_timestamp: timestamp, midiNote: midiNote, instrument: context.state.instrument })
             }
-            engine.render(synth.playNote({ midiNote: midiNote, instrument: context.state.instrument }));
+            if (context.state.synth == "elemaudio") {
+                engine.render(synth.playNote({ midiNote: midiNote, instrument: context.state.instrument }));
+            } else {
+                smplr.playNote({ midiNote: midiNote, instrument: context.state.instrument })
+            }
+
 
             // ui.setMIDINote(midiNote);
             // ui.setFrequency(computeFrequency(midiNote));
@@ -98,7 +108,12 @@ const actions = {
             if (context.state.recording) {
                 context.commit('addToRecord', { time: timestamp, midiNote: midiNote, instrument: context.state.instrument })
             }
-            engine.render(synth.stopNote(midiNote));
+
+            if (context.state.synth == "elemaudio") {
+                engine.render(synth.stopNote(midiNote));
+            } else {
+                smplr.stopNote({ midiNote: midiNote, instrument: context.state.instrument })
+            }
         });
 
         // Stop all notes
