@@ -1,9 +1,12 @@
 <script setup>
-import TheWelcome from '../components/TheWelcome.vue'
+import SoundControl from '@/components/SoundControl.vue';
+// import TheWelcome from '../components/TheWelcome.vue'
 </script>
 
 <template>
   <main>
-    <TheWelcome />
+    <SoundControl />
+    <!-- <TheWelcome /> -->
+
   </main>
 </template>
