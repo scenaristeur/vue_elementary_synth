@@ -7,7 +7,7 @@
 <script>
 // import Emittery from "emittery";
 
-import "@/assets/style.css";
+// import "@/assets/style.css";
 // import * as ui from "./ui";
 
 

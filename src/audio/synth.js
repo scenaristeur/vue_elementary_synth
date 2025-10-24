@@ -29,7 +29,8 @@ export class Synth {
             .filter((voice) => voice.key !== key)
             .concat(instrument === 'piano' ?
                 new PianoVoice(key, 1, freq, this.attack, this.decay, this.sustain, this.release)
-                : new GuitarVoice(key, 1, freq, this.attack * 2, this.decay * 2, this.sustain * 2, this.release * 2))
+                : new GuitarVoice(key, 1, freq))
+            // : new GuitarVoice(key, 1, freq, this.attack * 2, this.decay * 2, this.sustain * 2, this.release * 2))
             .slice(-8);
         console.log(this.voices)
 

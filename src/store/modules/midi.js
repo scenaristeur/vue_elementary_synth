@@ -5,7 +5,7 @@
 // const vocab = "https://scenaristeur.github.io/agent/"
 import Emittery from "emittery";
 import { Engine } from "@/audio/engine";
-import { Midi } from "@/midi/midi";
+import { Midi } from "@/midi/midi_manager";
 import { Synth, computeFrequency } from "@/audio/synth";
 
 const noteEmitter = new Emittery();
@@ -31,9 +31,10 @@ const state = () => ({
         "u": { name: "A#", note: 70 },
         "j": { name: "B", note: 71 },
         "k": { name: "C", note: 72 },
-    }
-
-
+    },
+    recording: false,
+    playing: false,
+    record: null
 })
 
 const mutations = {
@@ -48,6 +49,24 @@ const mutations = {
     },
     setInstrument(state, i) {
         state.instrument = i
+    },
+    startRecord(state) {
+        state.recording = true
+        this.commit('midi/addToRecord', { start: Date.now() })
+    },
+    stopRecord(state) {
+        state.recording = false
+        this.commit('midi/addToRecord', { stop: Date.now() })
+    },
+    cleanRecord(state) {
+        state.record = null
+    },
+    loopRecord(state) {
+        state.playing = true
+    },
+    addToRecord(state, event) {
+        state.record == null ? state.record = [] : ''
+        state.record.push(event)
     }
 }
 
@@ -62,16 +81,23 @@ const actions = {
         await midi.initialize(context);
         await engine.initialize();
         // Play note and update indicators
-        noteEmitter.on("play", ({ midiNote }) => {
+        noteEmitter.on("play", ({ midiNote, timestamp }) => {
             console.log("play", midiNote)
+            if (context.state.recording) {
+                context.commit('addToRecord', { timestamp: Date.now(), relative_timestamp: timestamp, midiNote: midiNote, instrument: context.state.instrument })
+            }
             engine.render(synth.playNote({ midiNote: midiNote, instrument: context.state.instrument }));
+
             // ui.setMIDINote(midiNote);
             // ui.setFrequency(computeFrequency(midiNote));
         });
 
         // Stop note
-        noteEmitter.on("stop", ({ midiNote }) => {
+        noteEmitter.on("stop", ({ midiNote, timestamp }) => {
             console.log("stop", midiNote)
+            if (context.state.recording) {
+                context.commit('addToRecord', { time: timestamp, midiNote: midiNote, instrument: context.state.instrument })
+            }
             engine.render(synth.stopNote(midiNote));
         });
 
