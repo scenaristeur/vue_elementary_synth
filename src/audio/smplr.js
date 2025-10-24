@@ -1,8 +1,11 @@
-import { SplendidGrandPiano, Soundfont } from "smplr"; // needs to be a url
+import { SplendidGrandPiano, Soundfont } from "smplr";
 const context = new AudioContext(); // create the audio context
 // const marimba = new SplendidGrandPiano(context); // create and load the instrument
 const piano = new SplendidGrandPiano(context, { decayTime: 0.5 });
 const marimba = new Soundfont(context, { instrument: "marimba" });
+
+import * as smplr_debug from 'smplr'
+console.log(smplr_debug)
 
 // document.getElementById("btn").onclick = () => {
 //     context.resume(); // enable audio context after a user interaction
