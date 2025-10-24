@@ -18,7 +18,9 @@
     "@elemaudio/web-renderer": "^4.0.3",
     "emittery": "^1.2.0",
     "vue": "^3.5.22",
-    "vue-router": "^4.6.3"
+    "vue-router": "^4.6.3",
+    "vuex": "^4.1.0",
+    "webmidi": "^3.1.14"
   },
   "devDependencies": {
     "@eslint/js": "^9.37.0",
