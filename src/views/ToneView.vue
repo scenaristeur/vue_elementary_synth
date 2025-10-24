@@ -1,7 +1,7 @@
 <template>
     <div>
 
-        <button @click="playNote">Click me to play note!</button>
+        <!-- <button @click="playNote">Click me to play note!</button> -->
 
     </div>
 
@@ -29,12 +29,12 @@ export default {
     },
     methods: {
 
-        playNote() {
-            // create a synth
-            const synth = new Tone.Synth().toDestination();
-            // play a note from that synth
-            synth.triggerAttackRelease("C4", "8n");
-        },
+        // playNote() {
+        //     // create a synth
+        //     const synth = new Tone.Synth().toDestination();
+        //     // play a note from that synth
+        //     synth.triggerAttackRelease("C4", "8n");
+        // },
         // stop() {
         //     this.$store.commit('midi/stopRecord')
         // },

@@ -8,6 +8,8 @@ import { Engine } from "@/audio/engine";
 import { Midi } from "@/midi/midi_manager";
 import { Synth, computeFrequency } from "@/audio/synth";
 import { Smplr } from "@/audio/smplr";
+import { Tonejs } from "@/audio/tonejs";
+
 
 const noteEmitter = new Emittery();
 const engine = new Engine();
@@ -15,6 +17,7 @@ const midi = new Midi(noteEmitter);
 const synth = new Synth();
 // console.log("noteEmitter", noteEmitter)
 const smplr = new Smplr()
+const tonejs = new Tonejs
 
 const state = () => ({
     controllers: [],
@@ -94,10 +97,20 @@ const actions = {
             if (context.state.recording) {
                 context.commit('addToRecord', { timestamp: Date.now(), relative_timestamp: timestamp, midiNote: midiNote, instrument: context.state.instrument })
             }
-            if (context.state.synth == "elemaudio") {
-                engine.render(synth.playNote({ midiNote: midiNote, instrument: context.state.instrument }));
-            } else {
-                smplr.playNote({ midiNote: midiNote, instrument: context.state.instrument })
+
+
+            switch (context.state.synth) {
+                case "elemaudio":
+                    engine.render(synth.playNote({ midiNote: midiNote, instrument: context.state.instrument }));
+                    break;
+                case "smplr":
+                    smplr.playNote({ midiNote: midiNote, instrument: context.state.instrument })
+                    break;
+                case "tonejs":
+                    tonejs.playNote({ midiNote: midiNote, instrument: context.state.instrument })
+                    break;
+                default:
+                    break;
             }
 
 
@@ -112,11 +125,25 @@ const actions = {
                 context.commit('addToRecord', { time: timestamp, midiNote: midiNote, instrument: context.state.instrument })
             }
 
-            if (context.state.synth == "elemaudio") {
-                engine.render(synth.stopNote(midiNote));
-            } else {
-                smplr.stopNote({ midiNote: midiNote, instrument: context.state.instrument })
+
+
+
+            switch (context.state.synth) {
+                case "elemaudio":
+                    engine.render(synth.stopNote(midiNote));
+                    break;
+                case "smplr":
+                    smplr.stopNote({ midiNote: midiNote, instrument: context.state.instrument })
+                    break;
+                case "tonejs":
+                    tonejs.stopNote({ midiNote: midiNote, instrument: context.state.instrument })
+                    break;
+                default:
+                    break;
             }
+
+
+
         });
 
         // Stop all notes
