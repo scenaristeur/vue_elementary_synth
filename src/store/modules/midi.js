@@ -16,7 +16,22 @@ const synth = new Synth();
 const state = () => ({
     controllers: [],
     controller: null,
-    instrument: 'piano'
+    instrument: 'piano',
+    azerty: {
+        "q": { name: "C", note: 60 },
+        "z": { name: "C#", note: 61 },
+        "s": { name: "D", note: 62 },
+        "e": { name: "D#", note: 63 },
+        "d": { name: "E", note: 64 },
+        "f": { name: "F", note: 65 },
+        "t": { name: "F#", note: 66 },
+        "g": { name: "G", note: 67 },
+        "y": { name: "G#", note: 68 },
+        "h": { name: "A", note: 69 },
+        "u": { name: "A#", note: 70 },
+        "j": { name: "B", note: 71 },
+        "k": { name: "C", note: 72 },
+    }
 
 
 })
@@ -65,6 +80,21 @@ const actions = {
             console.log("stopall")
             engine.render(synth.stopAllNotes());
         });
+    },
+    async keyboardPlay(context, key) {
+        let n = context.state.azerty[key]
+        console.log("play", key, n)
+        if (n != undefined) {
+            engine.render(synth.playNote({ midiNote: n.note, instrument: context.state.instrument }));
+        }
+
+    },
+    async keyboardStop(context, key) {
+        console.log("stop", key)
+        let n = context.state.azerty[key]
+        if (n != undefined) {
+            engine.render(synth.stopNote(n.note));
+        }
     }
 
     // async pushCommandHistory(context, c) {
