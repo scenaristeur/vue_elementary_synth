@@ -11,7 +11,7 @@ import { Smplr } from "@/audio/smplr";
 import { Tonejs } from "@/audio/tonejs";
 
 
-const noteEmitter = new Emittery();
+const noteEmitter = new Emittery({ debug: { name: 'myEmitter1' } });
 const engine = new Engine();
 const midi = new Midi(noteEmitter);
 const synth = new Synth({ instrument: "piano" });
@@ -44,7 +44,7 @@ const state = () => ({
     synths: ["elemaudio", "smplr", "tonejs"],
     synth: 'smplr',
     instruments: [],
-    instrument: 'guitar',
+    instrument: 'piano',
 })
 
 const mutations = {
@@ -63,15 +63,15 @@ const mutations = {
         switch (s) {
             case "elemaudio":
                 state.instruments = synth.instruments
-                state.instrument = synth.instrument
+                state.instrument = synth.instrument || synth.instruments[0]
                 break;
             case "smplr":
                 state.instruments = smplr.instruments
-                state.instrument = smplr.instrument
+                state.instrument = smplr.instrument || synth.instruments[0]
                 break;
             case "tonejs":
                 state.instruments = tonejs.instruments
-                state.instrument = tonejs.instrument
+                state.instrument = tonejs.instrument || synth.instruments[0]
                 break;
 
             default:
