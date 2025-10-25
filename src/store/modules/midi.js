@@ -14,15 +14,15 @@ import { Tonejs } from "@/audio/tonejs";
 const noteEmitter = new Emittery();
 const engine = new Engine();
 const midi = new Midi(noteEmitter);
-const synth = new Synth();
+const synth = new Synth({ instrument: "piano" });
 // console.log("noteEmitter", noteEmitter)
-const smplr = new Smplr()
-const tonejs = new Tonejs
+const smplr = new Smplr({ instrument: "piano" })
+const tonejs = new Tonejs({ instrument: "piano" })
 
 const state = () => ({
     controllers: [],
     controller: null,
-    instrument: 'guitar', // "piano"
+
     azerty: {
         "q": { name: "C", note: 60 },
         "z": { name: "C#", note: 61 },
@@ -41,7 +41,10 @@ const state = () => ({
     recording: false,
     playing: false,
     record: null,
-    synth: 'smplr' // elemaudio
+    synths: ["elemaudio", "smplr", "tonejs"],
+    synth: 'smplr',
+    instruments: [],
+    instrument: 'guitar',
 })
 
 const mutations = {
@@ -49,6 +52,7 @@ const mutations = {
         console.log(c)
         state.controller = c != null ? c.split(':')[0] : c
         midi.setController(c)
+        this.commit('midi/setSynth', 'smplr')
     },
     setControllers(state, controllers) {
         state.controllers = controllers
@@ -56,9 +60,41 @@ const mutations = {
     },
     setSynth(state, s) {
         state.synth = s
+        switch (s) {
+            case "elemaudio":
+                state.instruments = synth.instruments
+                state.instrument = synth.instrument
+                break;
+            case "smplr":
+                state.instruments = smplr.instruments
+                state.instrument = smplr.instrument
+                break;
+            case "tonejs":
+                state.instruments = tonejs.instruments
+                state.instrument = tonejs.instrument
+                break;
+
+            default:
+                break;
+        }
+
     },
     setInstrument(state, i) {
         state.instrument = i
+        switch (state.synth) {
+            case "elemaudio":
+                synth.setInstrument(i)
+                break;
+            case "smplr":
+                smplr.setInstrument(i)
+                break;
+            case "tonejs":
+                tonejs.setInstrument(i)
+                break;
+
+            default:
+                break;
+        }
     },
     startRecord(state) {
         state.recording = true

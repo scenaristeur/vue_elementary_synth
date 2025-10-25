@@ -1,11 +1,13 @@
 <template>
-    If you got a midi controller, plug it now and press
-    <button @click="start">Start</button>
+
     <div v-if="controller != null">
-        {{ controller }}
+
+        <button @click="start">{{ controller }}</button>
     </div>
     <div v-else>
-        Choose your input midi controller : <br>
+        If you got a midi controller, plug it now and press
+        <button @click="start">Start</button><br>
+        then choose your input midi controller : <br>
         <button v-for="c of controllers" :key="c" @click="choose" :value="c">{{ c }}</button>
     </div>
 </template>

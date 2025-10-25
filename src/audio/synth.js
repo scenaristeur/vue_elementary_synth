@@ -7,12 +7,14 @@ import { PianoVoice } from "./pianoVoice.js";
 import { GuitarVoice } from "./guitarVoice.js";
 
 export class Synth {
-    constructor() {
+    constructor(instrument = 'piano') {
         this.voices = [];
         this.attack = 0.01;
         this.decay = 0.1;
         this.sustain = 0.5;
         this.release = 0.5;
+        this.instruments = ["piano", "guitar"]
+        this.instrument = instrument
     }
     /** Play a note. Adds note to voices and limits polyphony
      * to eight voices by dropping oldest voices.
@@ -23,11 +25,11 @@ export class Synth {
     playNote({ midiNote, instrument = 'piano' }) {
         const key = `v${midiNote}`;
         const freq = computeFrequency(midiNote);
-
+        this.instrument = instrument
         // Add note to voices after removing previous instances.
         this.voices = this.voices
             .filter((voice) => voice.key !== key)
-            .concat(instrument === 'piano' ?
+            .concat(this.instrument === 'piano' ?
                 new PianoVoice(key, 1, freq, this.attack, this.decay, this.sustain, this.release)
                 : new GuitarVoice(key, 1, freq))
             // : new GuitarVoice(key, 1, freq, this.attack * 2, this.decay * 2, this.sustain * 2, this.release * 2))
@@ -35,6 +37,9 @@ export class Synth {
         console.log(this.voices)
 
         return synth(this.voices);
+    }
+    setInstrument(i) {
+        this.instrument = i
     }
 
     /** Stop a note. Return silence if last note.

@@ -9,7 +9,7 @@ import * as Tone from "tone";
 // };
 
 export class Tonejs {
-    constructor(instrument = 'piano') {
+    constructor(instrument = 'synth') {
         // this.voices = [];
         // this.attack = 0.01;
         // this.decay = 0.1;
@@ -22,13 +22,106 @@ export class Tonejs {
         // this.stop_instru = null
         // this.instrument = instrument
         this.synth = new Tone.Synth().toDestination();
-    }
 
+        this.instruments = ["synth", "synthB", "synthC", "synthD", "synthE"]
+        this.instrument = instrument
+        this.buildSynth()
+    }
+    buildSynth() {
+        var filter = new Tone.AutoFilter(2, 40, 2.5).toDestination();
+        // filter.depth = 1;
+        //filter.wet = 1;
+        filter.filter.rolloff = -48;
+        filter.start();
+        this.filter = filter
+
+        var synth = new Tone.Synth({
+            oscillator: {
+                type: 'sawtooth',
+
+            },
+            envelope: {
+                attack: 0.001,
+                decay: 0.1,
+                sustain: .5,
+                release: 1
+            }
+        }).connect(filter);
+
+        var synthB = new Tone.Synth({
+            oscillator: {
+                type: 'sawtooth',
+                detune: -10,
+
+            },
+            envelope: {
+                attack: 0.001,
+                decay: 0.1,
+                sustain: .5,
+                release: 1
+            }
+        }).connect(filter);
+
+        var synthC = new Tone.Synth({
+            oscillator: {
+                type: 'sawtooth',
+                detune: +10,
+
+            },
+            envelope: {
+                attack: 0.001,
+                decay: 0.1,
+                sustain: .5,
+                release: 1
+            }
+        }).connect(filter);
+
+        var synthD = new Tone.Synth({
+            oscillator: {
+                type: 'sawtooth',
+                detune: -5,
+
+            },
+            envelope: {
+                attack: 0.001,
+                decay: 0.1,
+                sustain: .5,
+                release: 1
+            }
+        }).connect(filter);
+
+        var synthE = new Tone.Synth({
+            oscillator: {
+                type: 'sawtooth',
+                detune: -2,
+
+            },
+            envelope: {
+                attack: 0.001,
+                decay: 0.1,
+                sustain: .5,
+                release: 1
+            }
+        }).connect(filter);
+        this.synths = {
+            "synth": synth,
+            "synthB": synthB,
+            "synthC": synthC,
+            "synthD": synthD,
+            "synthE": synthE
+        }
+        this.instrument = "synth"
+
+    }
+    setInstrument(i) {
+        this.instrument = i
+    }
     playNote(note) {
         // create a synth
         console.log("Tone play", note)
         // play a note from that synth
-        this.synth.triggerAttackRelease(note.midiNote, "8n");
+
+        this.synths[this.instrument].triggerAttackRelease(note.midiNote, "8n");
     }
     // playNote(note) {
     //     console.log("play", note)

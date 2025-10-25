@@ -22,8 +22,11 @@ export class Smplr {
         this.marimba = new Soundfont(this.context, { instrument: "marimba" });
         this.stop_instru = null
         this.instrument = instrument
+        this.instruments = ["piano", "marimba"]
     }
-
+    setInstrument(i) {
+        this.instrument = i
+    }
     playNote(note) {
         console.log("play", note)
         this.context.resume(); // enable audio context after a user interaction
